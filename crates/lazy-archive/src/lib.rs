@@ -1268,7 +1268,7 @@ impl SevenZArchiveVfs {
     }
 
     fn materialize_block(&self, block_index: usize) -> io::Result<DecodedBlock> {
-        let mut source = File::open(&self.path)?;
+        let mut source = io::BufReader::with_capacity(1024 * 1024, File::open(&self.path)?);
         let thread_count =
             thread::available_parallelism().map_or(1, |count| count.get().min(256) as u32);
         let password = sevenz_rust2::Password::empty();
